@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZENTRO · Política de Privacidad</title>
+  <link rel="stylesheet" href="_layout.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="z">Z</span>ENTRO</div>
+      <div class="tagline">CONTROL DE FINANZAS · RD</div>
+    </header>
+
+    <div class="nav">
+      <a href="./index.html">Inicio</a>
+      <a href="./privacy.html">Privacidad</a>
+      <a href="./terms.html">Términos</a>
+    </div>
+
+    <div class="card">
+      <h1>Política de Privacidad</h1>
+      <p class="last-updated">Última actualización: 12 de mayo de 2026</p>
+<p>ZENTRO (&quot;la app&quot;, &quot;nosotros&quot;) es una aplicación móvil de finanzas personales operada en República Dominicana. Esta Política explica qué datos recopilamos, para qué los usamos y los derechos que tienes sobre ellos.</p>
+<h2>1. Información que recopilamos</h2>
+<h3>1.1 Información de cuenta</h3>
+<p>Cuando creas una cuenta en ZENTRO recopilamos:</p>
+<ul>
+<li>Tu dirección de correo electrónico</li>
+<li>Tu nombre (opcional)</li>
+<li>Tu método de autenticación (correo y contraseña, Google o Apple)</li>
+<li>Una contraseña almacenada con hashing (bcrypt) si elegiste registro con email</li>
+</ul>
+<h3>1.2 Conexiones de correo electrónico</h3>
+<p>Si decides conectar Gmail u Outlook como fuente de tus transacciones:</p>
+<ul>
+<li>Almacenamos un token de acceso (refresh token) que nos permite leer <strong>únicamente</strong> los correos cuyo asunto coincide con notificaciones bancarias preconfiguradas (BHD, Banreservas, Popular, Santa Cruz, Qik, Banesco, Promerica, Uber, Uber Eats).</li>
+<li><strong>No leemos ni almacenamos</strong> otros correos, contactos, archivos o información personal de tu bandeja.</li>
+</ul>
+<h3>1.3 Datos financieros</h3>
+<p>A partir de los correos bancarios autorizados, extraemos y almacenamos únicamente los siguientes campos por transacción:</p>
+<ul>
+<li>Banco emisor</li>
+<li>Fecha y hora</li>
+<li>Monto y moneda</li>
+<li>Comercio</li>
+<li>Una huella (&quot;hash&quot;) que sirve para evitar duplicados</li>
+</ul>
+<p>También guardas en tu cuenta:</p>
+<ul>
+<li>Tus ingresos y gastos fijos configurados manualmente</li>
+<li>Tus correcciones de categorías (diccionario personal)</li>
+</ul>
+<h3>1.4 Datos técnicos</h3>
+<ul>
+<li>Logs anónimos de funcionamiento (errores, latencias) en Google Cloud</li>
+<li>Tipo de dispositivo y versión de iOS para diagnóstico</li>
+</ul>
+<h2>2. Cómo usamos tus datos</h2>
+<ul>
+<li>Para mostrarte tus consumos, presupuesto, gráficos y proyecciones en la app.</li>
+<li>Para categorizar automáticamente tus gastos mediante inteligencia artificial (Google Gemini), enviando únicamente el nombre del comercio (no el monto, ni la fecha, ni datos personales).</li>
+<li>Para enviarte el código de recuperación de contraseña cuando lo solicitas.</li>
+</ul>
+<p><strong>Nunca vendemos, alquilamos ni compartimos tus datos con terceros con fines comerciales.</strong></p>
+<h2>3. Terceros que procesan tus datos</h2>
+<table>
+<thead><tr><th>Proveedor</th><th>Propósito</th><th>Datos compartidos</th></tr></thead>
+<tbody>
+<tr><td>Google Cloud (Firestore, Cloud Run)</td><td>Almacenamiento y servidores</td><td>Todos tus datos cifrados en reposo</td></tr>
+<tr><td>Google Gemini</td><td>Categorización IA</td><td>Sólo el nombre del comercio</td></tr>
+<tr><td>Google OAuth</td><td>Inicio de sesión + lectura de Gmail</td><td>Tu correo + scope <code>gmail.readonly</code> si autorizas</td></tr>
+<tr><td>Microsoft Identity / Graph</td><td>Inicio de sesión + lectura de Outlook</td><td>Tu correo + scope <code>Mail.Read</code> si autorizas</td></tr>
+<tr><td>Apple Sign In</td><td>Inicio de sesión opcional</td><td>Tu identificador Apple</td></tr>
+<tr><td>Resend</td><td>Envío de correos transaccionales</td><td>Tu correo + el código de verificación o reset</td></tr>
+<tr><td>Lemon Squeezy</td><td>Procesamiento de pagos (si eres premium)</td><td>Tu correo + datos de facturación</td></tr>
+</tbody></table>
+<h2>4. Tus derechos</h2>
+<p>Puedes en cualquier momento:</p>
+<ul>
+<li><strong>Acceder</strong> a tus datos desde la propia app.</li>
+<li><strong>Corregir</strong> datos inexactos (categorías, ingresos, gastos fijos).</li>
+<li><strong>Desconectar</strong> Gmail o Outlook en Conexiones — el token se elimina inmediatamente.</li>
+<li><strong>Exportar</strong> tus datos. Escribe a soporte y te enviamos un JSON en máximo 7 días.</li>
+<li><strong>Eliminar tu cuenta</strong> desde Perfil → Ajustes → Zona Peligrosa. Esta acción borra permanentemente todos tus datos en menos de 24 horas y es irreversible.</li>
+</ul>
+<h2>5. Retención</h2>
+<ul>
+<li>Tus datos se conservan mientras tengas cuenta activa.</li>
+<li>Si eliminas tu cuenta, todos los datos personales se borran inmediatamente. Algunos logs anónimos de operación pueden persistir hasta 30 días.</li>
+</ul>
+<h2>6. Seguridad</h2>
+<ul>
+<li>Todas las comunicaciones usan HTTPS.</li>
+<li>Las contraseñas se guardan con bcrypt (no en texto plano).</li>
+<li>Los tokens de email se guardan cifrados en reposo dentro de Firestore.</li>
+<li>Los servidores están en Estados Unidos (<code>us-central1</code>).</li>
+<li>Sólo personal autorizado tiene acceso a los servidores.</li>
+</ul>
+<h2>7. Menores de edad</h2>
+<p>ZENTRO no está dirigido a menores de 13 años. Si descubrimos que registramos a un menor de esa edad sin consentimiento parental verificable, eliminaremos su cuenta inmediatamente.</p>
+<h2>8. Cambios a esta política</h2>
+<p>Podemos actualizar esta política. Te notificaremos por email si los cambios son materiales. La fecha al inicio del documento indica la última versión.</p>
+<h2>9. Contacto</h2>
+<p>Si tienes preguntas, escríbenos a: <strong>soporte@zentro.app</strong></p>
+<p>ZENTRO opera bajo la legislación de la República Dominicana, en particular la Ley 172-13 sobre protección de datos personales.</p>
+    </div>
+
+    <footer>
+      © 2026 ZENTRO · <a href="mailto:soporte@zentro.app">soporte@zentro.app</a>
+    </footer>
+  </div>
+</body>
+</html>
